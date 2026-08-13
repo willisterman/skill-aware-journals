@@ -45,10 +45,15 @@
     /* reveal layers are hidden until the JS marks the viewer as qualifying */
     .skill-reveal:not(.saj-reveal-on) { display: none !important; }
 
-    /* default "trained eye" restyle — a document can override inline */
+    /* default "trained eye" restyle — a document can override inline.
+       `color` is NOT optional: without it the span inherits the sheet's text
+       colour, and on a dark journal theme that is near-white on pale yellow —
+       the highlight reads as a redaction bar and the payoff text is invisible
+       until the player drag-selects it. Always pin both halves of the pair. */
     .skill-style.is-active {
       font-family: "Courier New", monospace;
       background: #ffe9a8;
+      color: #1a1a1a;
       padding: 0 2px;
       border-radius: 2px;
     }

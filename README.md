@@ -48,6 +48,11 @@ Add a class + `data-skill` (+ optional `data-min`) to any `<span>` / `<div>` in 
 
 `data-min="<n>"` is the proficiency % threshold (omit → `1`, i.e. "has any rating").
 
+> **Overriding `.is-active` styling:** if you set a `background`, set a `color` too. A span that
+> only overrides the background inherits the journal sheet's text colour, so the same override that
+> looks right on a light theme renders as an unreadable block on a dark one — and the highlight your
+> player earned reads to them as a redaction bar.
+
 ```html
 <!-- language swap: pair a hide + a reveal on the same skill -->
 <span class="skill-hide"   data-skill="lang:French">…le texte en français…</span>
