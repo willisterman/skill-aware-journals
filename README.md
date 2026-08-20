@@ -48,10 +48,13 @@ Add a class + `data-skill` (+ optional `data-min`) to any `<span>` / `<div>` in 
 
 `data-min="<n>"` is the proficiency % threshold (omit → `1`, i.e. "has any rating").
 
-> **Overriding `.is-active` styling:** if you set a `background`, set a `color` too. A span that
-> only overrides the background inherits the journal sheet's text colour, so the same override that
-> looks right on a light theme renders as an unreadable block on a dark one — and the highlight your
-> player earned reads to them as a redaction bar.
+> **Overriding `.is-active` styling:** do it in CSS you control (a small module or world stylesheet),
+> not in the page HTML — Foundry strips `<style>` blocks from stored journal content, and an inline
+> `style=` on the span applies whether or not the viewer qualifies, so it recolours the un-qualified
+> rendering too. And whenever you set a `background`, set a `color` with it: a span that overrides
+> only the background inherits the journal sheet's text colour, so an override that looks right on a
+> light theme renders as an unreadable block on a dark one — the highlight your player earned reads
+> to them as a redaction bar.
 
 ```html
 <!-- language swap: pair a hide + a reveal on the same skill -->
