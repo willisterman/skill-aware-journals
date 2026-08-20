@@ -19,6 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A stray backtick inside the CSS template literal once shipped a module
+      # that failed to parse: Foundry showed it enabled while none of its hooks
+      # or CSS ever ran, so every skill-gated span rendered to everyone. Fail
+      # the release rather than publish an unparseable script again.
+      - name: Syntax-check the module script
+        run: node --check skill-aware-journals.js
+
       - name: Derive version from tag
         id: v
         run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"

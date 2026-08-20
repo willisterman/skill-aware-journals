@@ -2,7 +2,7 @@
   "id": "skill-aware-journals",
   "title": "Skill-Aware Journals",
   "description": "Transforms journal page content per viewer based on the skills of the User's assigned character. Reveal, hide, or restyle marked text depending on whether the viewer's character meets a skill threshold, with a GM preview toggle. System-agnostic authoring via data-skill markers; the skill resolver ships tuned for the Delta Green (deltagreen) system.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "compatibility": {
     "minimum": "13",
     "verified": "14",
